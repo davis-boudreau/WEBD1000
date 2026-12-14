@@ -1,0 +1,37 @@
+/* 1. Base */
+*, *::before, *::after { box-sizing:border-box; }
+body { margin:0; font-family:var(--font-family); font-size:var(--font-size-base); line-height:var(--line-height-base); color:var(--color-text); background:var(--color-background); }
+h1,h2,h3 { line-height:var(--line-height-heading); margin-block:0 var(--space-medium); }
+h1 { font-size:var(--font-size-hero); } h2 { font-size:var(--font-size-xl); } h3 { font-size:var(--font-size-medium); }
+p { margin-block:0 var(--space-medium); } a { color:var(--color-primary); } img { max-width:100%; height:auto; }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+.skip-link { position:absolute; left:-9999px; } .skip-link:focus { left:var(--space-medium); top:var(--space-medium); z-index:10; background:var(--color-surface); padding:var(--space-medium); }
+/* 2. Layout */
+.container { width:min(100% - 2 * var(--space-medium), var(--container-width)); margin-inline:auto; }
+.section { padding-block:var(--space-xl); }
+/* 3. Header and navigation */
+.site-header { background:var(--header-background); color:var(--header-text); padding-block:var(--space-medium); }
+.header-layout { display:flex; justify-content:space-between; align-items:center; gap:var(--space-medium); flex-wrap:wrap; }
+.site-brand { font-size:var(--font-size-medium); font-weight:var(--font-weight-bold); }
+.site-header a,.site-footer a { color:inherit; }
+.nav-list { list-style:none; margin:0; padding:0; display:flex; gap:var(--space-medium); flex-wrap:wrap; }
+.desktop-navigation { display:none; } .mobile-menu { display:block; } .mobile-menu summary { cursor:pointer; } .mobile-menu .nav-list { flex-direction:column; padding-block:var(--space-small); }
+/* 4. Hero and reusable buttons */
+.hero { background:var(--hero-background); padding-block:var(--space-xxl); }
+.hero p { max-width:65ch; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:var(--space-medium); }
+.button { display:inline-block; background:var(--button-background); color:var(--button-text); padding:var(--space-small) var(--space-large); border:var(--border-width) solid var(--color-primary); border-radius:var(--radius-medium); text-decoration:none; font-weight:var(--font-weight-bold); }
+.button:hover { background:var(--color-primary-hover); color:var(--color-on-primary); }
+.button-secondary { background:transparent; color:var(--color-primary); }
+.button:focus-visible { outline-color:var(--color-primary); }
+/* 5. Flexbox cards */
+.event-list { display:flex; flex-wrap:wrap; gap:var(--space-medium); }
+.event-list > .card { flex:1 1 var(--card-min-width); min-width:0; }
+.card { background:var(--card-background); border:var(--border-width) solid var(--color-border); border-radius:var(--radius-medium); padding:var(--space-large); box-shadow:var(--shadow-card); overflow-wrap:anywhere; }
+/* 6. Grid cards */
+.resource-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--card-min-width)),1fr)); gap:var(--space-medium); }
+/* 7. Footer */
+.site-footer { background:var(--footer-background); color:var(--footer-text); padding-block:var(--space-xl); }
+.footer-layout { display:grid; gap:var(--space-large); }
+/* 8. Responsive enhancement: custom properties cannot be used in ordinary media query conditions. */
+@media (min-width:48rem) { .desktop-navigation { display:block; } .mobile-menu { display:none; } .footer-layout { grid-template-columns:2fr 1fr; } }
